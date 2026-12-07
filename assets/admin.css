@@ -1,0 +1,185 @@
+.citara-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.citara-mark {
+	display: inline-grid;
+	place-items: center;
+	inline-size: 28px;
+	block-size: 28px;
+	border-radius: 4px;
+	background: #1d2327;
+	color: #fff;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.citara-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	margin-block-start: 16px;
+}
+
+@media (min-width: 1100px) {
+	.citara-grid {
+		grid-template-columns: minmax(0, 1fr) 320px;
+		align-items: start;
+	}
+}
+
+.citara-main,
+.citara-side {
+	display: grid;
+	gap: 16px;
+	min-inline-size: 0;
+}
+
+.citara-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 4px 20px 16px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.citara-card h2 {
+	font-size: 14px;
+	margin-block: 16px 8px;
+}
+
+.citara-facts {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 8px 24px;
+	margin: 0;
+}
+
+.citara-facts dt {
+	font-weight: 600;
+}
+
+.citara-facts dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.citara-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.citara-inline-form {
+	display: inline;
+}
+
+.citara-muted,
+.citara-muted a {
+	color: #646970;
+}
+
+.citara-ok {
+	color: #00702d;
+}
+
+.citara-bad {
+	color: #b32d2e;
+}
+
+.citara-sources {
+	display: grid;
+	gap: 12px;
+}
+
+.citara-source {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+}
+
+.citara-source input {
+	margin-block-start: 2px;
+}
+
+.citara-source .description {
+	display: block;
+}
+
+.citara-check {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	margin-inline-end: 16px;
+	min-block-size: 32px;
+}
+
+.citara-inline-label {
+	margin-inline: 16px 4px;
+}
+
+.citara-issues {
+	margin-inline-start: 18px;
+	list-style: disc;
+}
+
+.citara-issue-error {
+	color: #b32d2e;
+}
+
+.citara-code {
+	counter-reset: citara-line;
+	list-style: none;
+	margin: 0;
+	padding: 12px 0;
+	max-block-size: 480px;
+	overflow: auto;
+	overscroll-behavior: contain;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.citara-code li {
+	counter-increment: citara-line;
+	display: grid;
+	grid-template-columns: 3.5em minmax(0, 1fr);
+	margin: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.citara-code li::before {
+	content: counter(citara-line);
+	padding-inline-end: 12px;
+	color: #8c8f94;
+	text-align: end;
+	user-select: none;
+}
+
+.citara-code code {
+	background: none;
+	padding: 0;
+	font-size: inherit;
+}
+
+.citara[data-source="custom"] .citara-when-basic,
+.citara:not([data-source="custom"]) .citara-when-custom {
+	display: none;
+}
+
+@media (max-width: 782px) {
+	.citara-facts {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2px;
+	}
+
+	.citara-facts dd {
+		margin-block-end: 8px;
+	}
+}
